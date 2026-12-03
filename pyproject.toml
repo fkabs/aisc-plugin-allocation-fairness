@@ -1,0 +1,36 @@
+[project]
+name = "allocation-fairness"
+version = "0.1.0"
+description = "AISC plugin: fairness indices for rules that share a pool among entities"
+readme = "README.md"
+authors = [
+    { name = "Fabian Kovac", email = "fkabs@pm.me" }
+]
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = [
+    "aisc-plugin-interface>=0.3.0",
+    "numpy>=2.0,<3",
+    "pandas>=2.2,<4",
+    "pyarrow>=17,<30",
+    "pydantic>=2,<3",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "cvxpy>=1.9.4",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error::RuntimeWarning"]
+
+[tool.ruff]
+line-length = 100
